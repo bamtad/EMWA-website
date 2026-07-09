@@ -1,0 +1,134 @@
+/* ============================================================
+   Photographic duotone system + graphic motifs
+   ============================================================ */
+
+.figure { position: relative; margin: 0; }
+.figure__media {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--burgundy-800);
+  isolation: isolate;
+}
+.figure__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.08) brightness(1.02);
+  z-index: 0;
+}
+/* generated artwork fills the slot */
+.figure__media .art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+/* Duotone: burgundy shadows */
+.figure__duo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  mix-blend-mode: multiply;
+  background: linear-gradient(140deg, var(--burgundy-500) 0%, var(--burgundy-800) 100%);
+}
+/* Lift highlights warm */
+.figure__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  mix-blend-mode: screen;
+  background: linear-gradient(140deg, rgba(246, 234, 236, 0.5) 0%, rgba(42, 13, 19, 0) 60%);
+}
+.figure--plum .figure__duo { background: linear-gradient(140deg, var(--burgundy-700), var(--burgundy-900)); }
+.figure--gold .figure__duo { background: linear-gradient(140deg, var(--gold), var(--burgundy-800)); }
+.figure--duo .figure__duo { background: linear-gradient(140deg, var(--burgundy-500), var(--burgundy-900)); }
+
+.figure__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+/* readability scrim behind overlay content */
+.figure__overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(42, 13, 19, 0.82) 0%, rgba(42, 13, 19, 0.15) 55%, transparent 100%);
+  z-index: -1;
+}
+.figure--frame .figure__media {
+  outline: 1px solid var(--color-line);
+  outline-offset: 8px;
+}
+.figure__caption {
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
+  color: var(--slate);
+  padding-left: 1rem;
+  border-left: 2px solid var(--gold);
+}
+
+/* subtle film grain — "the invisible expensive stuff" */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+/* ---- Kicker (gold editorial eyebrow) ---- */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+}
+.kicker::before {
+  content: '';
+  width: 1.75rem;
+  height: 2px;
+  background: var(--gold);
+}
+.kicker--plain::before { display: none; }
+
+/* ---- Geometric pattern band (African-geometric motif from guide) ---- */
+.pattern-band {
+  --p: var(--burgundy-500);
+  background-color: transparent;
+  background-image:
+    repeating-linear-gradient(45deg, var(--p) 0 1px, transparent 1px 11px),
+    repeating-linear-gradient(-45deg, var(--p) 0 1px, transparent 1px 11px);
+  opacity: 0.14;
+}
+
+/* ---- Tag / pill ---- */
+.tag {
+  display: inline-block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.3125rem 0.6875rem;
+  border-radius: 999px;
+  background: var(--burgundy-100);
+  color: var(--burgundy-700);
+}
+.tag--gold { background: rgba(196, 146, 43, 0.16); color: #8a6410; }
+.tag--outline { background: transparent; box-shadow: inset 0 0 0 1px var(--color-line); color: var(--slate); }
